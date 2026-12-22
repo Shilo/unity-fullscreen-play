@@ -1,0 +1,16 @@
+{
+    "name": "Shilo.FullscreenPlay.Migration.Editor",
+    "rootNamespace": "Shilo.FullscreenPlay.Migration.Editor",
+    "references": [],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

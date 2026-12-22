@@ -20,6 +20,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - PackageUpdater shows "Already up to date" when versions match
 - PackageUpdater rejects concurrent invocations
 
+## [0.7.0] - 2026-12-22
+
+### Changed
+
+- **Breaking:** the package ID is now `dev.shilogic.fullscreen-play` (was `com.shilo.fullscreen-play`), and the package moved to the `Package/` folder. The install URL is `https://github.com/Shilo/unity-fullscreen-play.git?path=/Package`
+
+### Added
+
+- The repository root keeps the old ID and replaces itself with the new package after an update
+
 ## [0.4.0] - 2026-04-11
 
 ### Added

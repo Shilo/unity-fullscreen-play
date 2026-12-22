@@ -144,7 +144,8 @@ The package follows Unity Package Manager (UPM) conventions for an editor-only p
 
 ```
 unity-fullscreen-play/
-├── package.json                    # UPM manifest
+├── package.json                    # Old ID (com.shilo.fullscreen-play), only for upgrades
+├── Migration/                      # Replaces the old ID with the new package
 ├── README.md                       # User-facing documentation
 ├── CHANGELOG.md                    # Version history
 ├── LICENSE                         # MIT license
@@ -152,22 +153,25 @@ unity-fullscreen-play/
 ├── .github/
 │   └── workflows/
 │       └── release.yml             # Version bump + GitHub Release
-└── Editor/
-    ├── Shilo.FullscreenPlay.Editor.asmdef    # Assembly definition (editor-only)
-    ├── FullscreenGameView.cs                 # Core fullscreen window management
-    ├── FullscreenPlayController.cs           # Menu items, shortcuts, play mode hooks
-    ├── FullscreenPlaySettings.cs             # Settings + preferences UI
-    ├── FullscreenToast.cs                    # Toast notification overlay (MD3 flat dark theme)
-    ├── PackageUpdater.cs                     # One-click update check via UPM Client API
-    ├── I18n.cs                               # File-based internationalization
-    └── Locales/
-        ├── en.json                           # English translations (base/fallback)
-        └── de.json                           # German translations
+└── Package/                        # The UPM package (dev.shilogic.fullscreen-play)
+    ├── package.json
+    ├── LICENSE
+    └── Editor/
+        ├── Shilo.FullscreenPlay.Editor.asmdef    # Assembly definition (editor-only)
+        ├── FullscreenGameView.cs                 # Core fullscreen window management
+        ├── FullscreenPlayController.cs           # Menu items, shortcuts, play mode hooks
+        ├── FullscreenPlaySettings.cs             # Settings + preferences UI
+        ├── FullscreenToast.cs                    # Toast notification overlay (MD3 flat dark theme)
+        ├── PackageUpdater.cs                     # One-click update check via UPM Client API
+        ├── I18n.cs                               # File-based internationalization
+        └── Locales/
+            ├── en.json                           # English translations (base/fallback)
+            └── de.json                           # German translations
 ```
 
 **Why editor-only:** All code runs exclusively in the Unity Editor. The `includePlatforms: ["Editor"]` in the assembly definition ensures none of this code is included in player builds. There is no `Runtime/` folder because the package has zero runtime footprint.
 
-**Why root-level package.json:** Placing `package.json` at the repository root enables the simplest Git URL installation: `https://github.com/Shilo/unity-fullscreen-play.git` with no `?path=` parameter needed.
+**Why the package is in `Package/`:** see [Decision 6](#decision-6-upm-package-in-a-subfolder).
 
 ### Core Components
 
@@ -414,16 +418,19 @@ Escape cannot use `[Shortcut]` because it would globally intercept Escape in all
 
 The toast is injected into the fullscreen GameView's `rootVisualElement`, not rendered as a separate native window. This eliminates focus-stealing (no need to return focus to the GameView after showing the toast) and avoids platform-specific z-order management. The overlay is positioned at the top-center (like browser fullscreen notifications) and auto-fades to avoid obstructing the game. All elements use `pickingMode = PickingMode.Ignore` so the toast is non-interactive and never intercepts game input.
 
-### Decision 6: UPM Package at Repo Root
+### Decision 6: UPM Package in a Subfolder
 
-**Chose: Root-level package.json.**
+**Chose: `Package/` for the package, and a bridge package at the root.**
 
-This enables the simplest possible installation URL:
 ```
-https://github.com/Shilo/unity-fullscreen-play.git
+https://github.com/Shilo/unity-fullscreen-play.git?path=/Package
 ```
 
-No `?path=` parameter needed. Users can pin versions with `#v0.1.0` tags. The tradeoff is that the repo can only contain one package, but that's appropriate here - this is a single-purpose package.
+Up to v0.6.0 the package was at the root with the ID `com.shilo.fullscreen-play`. The updater in those versions calls `Client.Add` with the root URL. If the root had the new ID, Unity would install it next to the old package, and two assemblies named `Shilo.FullscreenPlay.Editor` stop the whole project from compiling.
+
+So the root keeps the old ID and Unity updates it in place. Its `Migration/` script then calls `Client.AddAndRemove` once, which adds `dev.shilogic.fullscreen-play` and removes the old ID in the same request. If that fails, the old ID keeps working and the console shows the manual step.
+
+Both `package.json` files must have the same version, because the script installs the tag that matches its own version. The release workflow does this.
 
 ---
 
@@ -482,11 +489,12 @@ The `showToolbar` property accessed via reflection is internal to Unity and may 
 The `release.yml` workflow automates version management:
 
 1. **Trigger**: Manual dispatch (`workflow_dispatch`)
-2. **Version bump**: Reads current version from `package.json`, increments the minor version, resets patch to 0
+2. **Version bump**: Reads current version from `package.json`, increments the minor version, resets patch to 0, and writes it to both `package.json` files
 3. **Commit**: Creates a `chore: bump version to X.Y.Z` commit
 4. **Tag**: Creates a `vX.Y.Z` Git tag
 5. **Release**: Creates a GitHub Release with:
-   - Install URL with version pin: `https://github.com/.../unity-fullscreen-play.git#vX.Y.Z`
+   - Optional notes from the workflow input
+   - Install URL with version pin: `https://github.com/.../unity-fullscreen-play.git?path=/Package#vX.Y.Z`
    - Auto-generated release notes from commit messages since last tag
 
 This enables a one-click release process that keeps `package.json`, Git tags, and GitHub Releases in sync.
@@ -495,7 +503,7 @@ This enables a one-click release process that keeps `package.json`, Git tags, an
 
 UPM Git dependencies support version pinning via Git tags:
 ```
-https://github.com/Shilo/unity-fullscreen-play.git#v0.1.0
+https://github.com/Shilo/unity-fullscreen-play.git?path=/Package#v0.7.0
 ```
 
 Without a tag, Unity resolves `HEAD` of the default branch, which may include unreleased changes. The release workflow ensures every published version has a corresponding tag.
@@ -514,7 +522,7 @@ Without a tag, Unity resolves `HEAD` of the default branch, which may include un
 - Graceful fallbacks when reflection targets are missing
 
 **The implementation is focused:**
-- 6 C# files + 2 JSON locale files
+- 6 C# files + 2 JSON locale files, plus one migration script for the old ID
 - Zero runtime footprint (editor-only assembly)
 - No dependencies beyond Unity itself
 - Installs via a single Git URL

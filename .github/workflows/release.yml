@@ -2,6 +2,11 @@ name: Release
 
 on:
   workflow_dispatch:
+    inputs:
+      notes:
+        description: Markdown shown at the top of the release notes
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -18,7 +23,7 @@ jobs:
       - name: Get current version
         id: current
         run: |
-          version=$(jq -r '.version' package.json)
+          version=$(jq -r '.version' Package/package.json)
           echo "version=$version" >> $GITHUB_OUTPUT
 
       - name: Bump version
@@ -39,14 +44,18 @@ jobs:
 
       - name: Update package.json version
         run: |
-          jq --arg v "${{ steps.bump.outputs.version }}" '.version = $v' package.json > tmp.json
-          mv tmp.json package.json
+          # The root package only moves users of the old ID to Package/. It
+          # installs the tag that matches its own version, so keep them equal.
+          for file in Package/package.json package.json; do
+            jq --arg v "${{ steps.bump.outputs.version }}" '.version = $v' "$file" > tmp.json
+            mv tmp.json "$file"
+          done
 
       - name: Commit version bump
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add package.json
+          git add Package/package.json package.json
           git commit -m "chore: bump version to ${{ steps.bump.outputs.version }}"
           git push
 
@@ -76,11 +85,13 @@ jobs:
           tag_name: "v${{ steps.bump.outputs.version }}"
           name: "v${{ steps.bump.outputs.version }}"
           body: |
+            ${{ inputs.notes }}
+
             ## Fullscreen Play v${{ steps.bump.outputs.version }}
 
             ### Install via Git URL
             ```
-            https://github.com/${{ github.repository }}.git#v${{ steps.bump.outputs.version }}
+            https://github.com/${{ github.repository }}.git?path=/Package#v${{ steps.bump.outputs.version }}
             ```
 
             ### Changes

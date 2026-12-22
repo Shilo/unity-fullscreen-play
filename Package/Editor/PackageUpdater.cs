@@ -15,8 +15,8 @@ namespace Shilo.FullscreenPlay.Editor
     /// </summary>
     internal static class PackageUpdater
     {
-        private const string PackageName = "com.shilo.fullscreen-play";
-        private const string GitUrl = "https://github.com/Shilo/unity-fullscreen-play.git";
+        private const string PackageName = "dev.shilogic.fullscreen-play";
+        private const string GitUrl = "https://github.com/Shilo/unity-fullscreen-play.git?path=/Package";
         private const string ReleaseApiUrl = "https://api.github.com/repos/Shilo/unity-fullscreen-play/releases/latest";
         private const string DialogTitle = "Fullscreen Play";
 

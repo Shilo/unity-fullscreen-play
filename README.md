@@ -37,12 +37,12 @@ Adds a **Play Fullscreen** toggle that launches the Game view as a borderless fu
 2. Click the **+** button > **Install package from git URL...**
 3. Paste:
    ```
-   https://github.com/Shilo/unity-fullscreen-play.git
+   https://github.com/Shilo/unity-fullscreen-play.git?path=/Package
    ```
 
 To pin a specific version, append a tag:
 ```
-https://github.com/Shilo/unity-fullscreen-play.git#v0.4.0
+https://github.com/Shilo/unity-fullscreen-play.git?path=/Package#v0.7.0
 ```
 
 ### Option B — Edit manifest.json
@@ -51,10 +51,16 @@ Add this line to your project's `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.shilo.fullscreen-play": "https://github.com/Shilo/unity-fullscreen-play.git"
+    "dev.shilogic.fullscreen-play": "https://github.com/Shilo/unity-fullscreen-play.git?path=/Package"
   }
 }
 ```
+
+### Upgrading from `com.shilo.fullscreen-play`
+
+The package ID changed in v0.7.0. Use **Tools > Fullscreen Play > Check for Update**: the update replaces the old package with `dev.shilogic.fullscreen-play`. Your settings are kept.
+
+To do it by hand, close Unity and replace the `"com.shilo.fullscreen-play"` line in `Packages/manifest.json` with the line from Option B. Do not install the new package next to the old one: both contain the same assembly, so the project would stop compiling.
 
 ## Usage
 

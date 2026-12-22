@@ -230,12 +230,17 @@ namespace Shilo.FullscreenPlay.Editor
                 string dir = Path.Combine(packageInfo.resolvedPath, "Editor", "Locales");
                 if (Directory.Exists(dir))
                     return dir;
+
+                // Still running from the old ID, whose package root is one level up.
+                dir = Path.Combine(packageInfo.resolvedPath, "Package", "Editor", "Locales");
+                if (Directory.Exists(dir))
+                    return dir;
             }
 
             // Fallback: search relative to this script via CallerFilePath
             // (works in development/local packages)
             string[] guids = AssetDatabase.FindAssets("t:TextAsset en",
-                new[] { "Packages/com.shilo.fullscreen-play/Editor/Locales" });
+                new[] { "Packages/dev.shilogic.fullscreen-play/Editor/Locales" });
             if (guids.Length > 0)
             {
                 string assetPath = AssetDatabase.GUIDToAssetPath(guids[0]);
