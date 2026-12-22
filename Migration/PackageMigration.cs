@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Shilo.FullscreenPlay.Migration.Editor
 {
     /// <summary>
-    /// Replaces com.shilo.fullscreen-play with dev.shilogic.fullscreen-play.
+    /// Replaces com.shilo.fullscreen-play with dev.shilogic.fullscreenplay.
     /// Older versions update to the repository root, which keeps the old ID so
     /// that Unity upgrades them in place. Installing the new ID next to the old
     /// one would break compilation, because both contain the same assembly.
@@ -15,7 +15,7 @@ namespace Shilo.FullscreenPlay.Migration.Editor
     internal static class PackageMigration
     {
         private const string OldName = "com.shilo.fullscreen-play";
-        private const string NewName = "dev.shilogic.fullscreen-play";
+        private const string NewName = "dev.shilogic.fullscreenplay";
         private const string NewUrl = "https://github.com/Shilo/unity-fullscreen-play.git?path=/Package";
         private const string AttemptedKey = "FullscreenPlay.MigrationAttempted";
 

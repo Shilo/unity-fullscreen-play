@@ -1,5 +1,5 @@
 {
-  "name": "dev.shilogic.fullscreen-play",
+  "name": "dev.shilogic.fullscreenplay",
   "version": "0.6.0",
   "displayName": "Fullscreen Play",
   "description": "Play Fullscreen option to test your game in true fullscreen directly from the Unity Editor. Press Escape or F11 to exit.",

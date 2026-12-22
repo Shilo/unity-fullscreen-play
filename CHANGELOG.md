@@ -24,7 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Breaking:** the package ID is now `dev.shilogic.fullscreen-play` (was `com.shilo.fullscreen-play`), and the package moved to the `Package/` folder. The install URL is `https://github.com/Shilo/unity-fullscreen-play.git?path=/Package`
+- **Breaking:** the package ID is now `dev.shilogic.fullscreenplay` (was `com.shilo.fullscreen-play`), and the package moved to the `Package/` folder. The install URL is `https://github.com/Shilo/unity-fullscreen-play.git?path=/Package`
 
 ### Added
 

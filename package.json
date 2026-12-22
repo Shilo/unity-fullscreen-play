@@ -2,7 +2,7 @@
   "name": "com.shilo.fullscreen-play",
   "version": "0.6.0",
   "displayName": "Fullscreen Play (old ID)",
-  "description": "Moves projects from com.shilo.fullscreen-play to the new package ID, dev.shilogic.fullscreen-play.",
+  "description": "Moves projects from com.shilo.fullscreen-play to the new package ID, dev.shilogic.fullscreenplay.",
   "unity": "6000.0",
   "author": {
     "name": "Shilo",

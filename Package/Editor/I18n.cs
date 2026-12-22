@@ -240,7 +240,7 @@ namespace Shilo.FullscreenPlay.Editor
             // Fallback: search relative to this script via CallerFilePath
             // (works in development/local packages)
             string[] guids = AssetDatabase.FindAssets("t:TextAsset en",
-                new[] { "Packages/dev.shilogic.fullscreen-play/Editor/Locales" });
+                new[] { "Packages/dev.shilogic.fullscreenplay/Editor/Locales" });
             if (guids.Length > 0)
             {
                 string assetPath = AssetDatabase.GUIDToAssetPath(guids[0]);

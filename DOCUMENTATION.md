@@ -153,7 +153,7 @@ unity-fullscreen-play/
 ├── .github/
 │   └── workflows/
 │       └── release.yml             # Version bump + GitHub Release
-└── Package/                        # The UPM package (dev.shilogic.fullscreen-play)
+└── Package/                        # The UPM package (dev.shilogic.fullscreenplay)
     ├── package.json
     ├── LICENSE
     └── Editor/
@@ -428,7 +428,7 @@ https://github.com/Shilo/unity-fullscreen-play.git?path=/Package
 
 Up to v0.6.0 the package was at the root with the ID `com.shilo.fullscreen-play`. The updater in those versions calls `Client.Add` with the root URL. If the root had the new ID, Unity would install it next to the old package, and two assemblies named `Shilo.FullscreenPlay.Editor` stop the whole project from compiling.
 
-So the root keeps the old ID and Unity updates it in place. Its `Migration/` script then calls `Client.AddAndRemove` once, which adds `dev.shilogic.fullscreen-play` and removes the old ID in the same request. If that fails, the old ID keeps working and the console shows the manual step.
+So the root keeps the old ID and Unity updates it in place. Its `Migration/` script then calls `Client.AddAndRemove` once, which adds `dev.shilogic.fullscreenplay` and removes the old ID in the same request. If that fails, the old ID keeps working and the console shows the manual step.
 
 Both `package.json` files must have the same version, because the script installs the tag that matches its own version. The release workflow does this.
 
